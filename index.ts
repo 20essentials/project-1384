@@ -66,8 +66,6 @@ if (body.firstChild) {
   body.appendChild(controlsPanel);
 }
 
-// Execute example
-// @ts-expect-error
 const example = await import('./src/index');
 
 // Create example controls
@@ -76,7 +74,9 @@ for (const controls of Object.values(example)) {
     continue;
   }
 
-  for (const [label, params] of Object.entries(controls as Record<string, ExampleControlParam>)) {
+  for (const [label, params] of Object.entries(
+    controls as Record<string, ExampleControlParam>
+  )) {
     if ('onButtonClick' in params) {
       const button = document.createElement('button');
       button.innerText = label;
@@ -108,7 +108,7 @@ for (const controls of Object.values(example)) {
       if ('onSelectChange' in params) {
         const select = document.createElement('select');
         select.innerHTML = params.options
-          .map((option) => `<option value="${option}">${option}</option>`)
+          .map(option => `<option value="${option}">${option}</option>`)
           .join('');
         select.value = params.initial;
 
@@ -148,7 +148,11 @@ for (const controls of Object.values(example)) {
 
           slider.addEventListener('input', () => {
             currentValues[i] = Number.parseFloat(slider.value);
-            (params.onVectorSliderChange as (value: d.v2f | d.v3f | d.v4f) => void)(currentValues);
+            (
+              params.onVectorSliderChange as (
+                value: d.v2f | d.v3f | d.v4f
+              ) => void
+            )(currentValues);
           });
 
           row.appendChild(labelSpan);
@@ -156,7 +160,9 @@ for (const controls of Object.values(example)) {
           sliderContainer.appendChild(row);
         }
 
-        (params.onVectorSliderChange as (value: d.v2f | d.v3f | d.v4f) => void)(currentValues);
+        (params.onVectorSliderChange as (value: d.v2f | d.v3f | d.v4f) => void)(
+          currentValues
+        );
         controlRow.appendChild(sliderContainer);
       }
 
@@ -261,7 +267,7 @@ function hexToRgb(hex: string): d.v3f {
   return d.vec3f(
     Number.parseInt(hex.slice(1, 3), 16) / 255,
     Number.parseInt(hex.slice(3, 5), 16) / 255,
-    Number.parseInt(hex.slice(5, 7), 16) / 255,
+    Number.parseInt(hex.slice(5, 7), 16) / 255
   );
 }
 
